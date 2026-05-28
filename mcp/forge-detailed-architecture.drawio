@@ -1,0 +1,194 @@
+<mxfile host="app.diagrams.net" modified="2026-05-28T12:00:00.000Z" agent="GPT-5.3-Codex" version="24.7.17" type="device">
+  <diagram id="forge-arch-01" name="Forge Detailed Architecture">
+    <mxGraphModel dx="1862" dy="1025" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2400" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="10" value="Forge Enterprise MCP Platform - Detailed Architecture" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=22;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="900" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="20" value="Client and Identity" style="swimlane;html=1;childLayout=stackLayout;horizontal=0;startSize=28;fillColor=#f8f9fa;strokeColor=#6c757d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="70" width="360" height="360" as="geometry"/>
+        </mxCell>
+        <mxCell id="21" value="User/Admin Portal&#xa;(Browser UI)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#495057;" vertex="1" parent="20">
+          <mxGeometry x="20" y="40" width="300" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="22" value="Enterprise SSO&#xa;(SAML/OIDC IdP)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e7f5ff;strokeColor=#1c7ed6;" vertex="1" parent="20">
+          <mxGeometry x="20" y="120" width="300" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="23" value="Role/Group Claims&#xa;Mapped to Forge RBAC" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff9db;strokeColor=#f08c00;" vertex="1" parent="20">
+          <mxGeometry x="20" y="210" width="300" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="24" value="GitHub Actions Trigger&#xa;(Non-Prod and Promotion)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f1f3f5;strokeColor=#343a40;" vertex="1" parent="20">
+          <mxGeometry x="20" y="300" width="300" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="30" value="Forge Control Plane (Frontend + Backend API)" style="swimlane;html=1;childLayout=stackLayout;horizontal=0;startSize=28;fillColor=#f8f9fa;strokeColor=#6c757d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="420" y="70" width="760" height="610" as="geometry"/>
+        </mxCell>
+        <mxCell id="31" value="API Gateway Layer&#xa;AuthN + Session + Rate Limit" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e3fafc;strokeColor=#1098ad;" vertex="1" parent="30">
+          <mxGeometry x="20" y="40" width="340" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="32" value="MCP Conversion Orchestrator&#xa;OpenAPI Parse - Endpoint Discover - Tool Map" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e6fcf5;strokeColor=#099268;" vertex="1" parent="30">
+          <mxGeometry x="20" y="130" width="340" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="33" value="Policy Engine&#xa;RBAC + Env Allowlist + CHG Validation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff4e6;strokeColor=#e67700;" vertex="1" parent="30">
+          <mxGeometry x="20" y="240" width="340" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="34" value="Deployment Controller&#xa;Local Mode / AWS Mode Routing" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff0f6;strokeColor=#a61e4d;" vertex="1" parent="30">
+          <mxGeometry x="20" y="345" width="340" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="35" value="Audit and Event Logger&#xa;Conversion + Approval + Deploy Events" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8f0fc;strokeColor=#7048e8;" vertex="1" parent="30">
+          <mxGeometry x="20" y="445" width="340" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="36" value="MCP Runtime Request Handler&#xa;7-Hop Trace + SLA Evaluation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#edf2ff;strokeColor=#364fc7;" vertex="1" parent="30">
+          <mxGeometry x="380" y="40" width="340" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="37" value="Logs API and Metrics API&#xa;Filter by date/domain/server/user/trace" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e7f5ff;strokeColor=#1971c2;" vertex="1" parent="30">
+          <mxGeometry x="380" y="150" width="340" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="38" value="Conversion Analytics Service&#xa;Timeline + Step Status + Error Insights" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ebfbee;strokeColor=#2b8a3e;" vertex="1" parent="30">
+          <mxGeometry x="380" y="255" width="340" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="39" value="Approval Workflow Service&#xa;Prod Reviewers + CHG Gate + Promotion" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff9db;strokeColor=#f08c00;" vertex="1" parent="30">
+          <mxGeometry x="380" y="365" width="340" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="40" value="Domain and Server Registry&#xa;Specs - Tool Metadata - Environment Policy" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f1f3f5;strokeColor=#495057;" vertex="1" parent="30">
+          <mxGeometry x="380" y="470" width="340" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="50" value="Data and Storage" style="swimlane;html=1;childLayout=stackLayout;horizontal=0;startSize=28;fillColor=#f8f9fa;strokeColor=#6c757d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="70" width="500" height="610" as="geometry"/>
+        </mxCell>
+        <mxCell id="51" value="Domain Config Store&#xa;domain.json / server.json / tools.json" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#ffffff;strokeColor=#495057;" vertex="1" parent="50">
+          <mxGeometry x="30" y="50" width="200" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="52" value="Log Store (JSONL)&#xa;Trace, Hop, Status, SLA" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#ffffff;strokeColor=#495057;" vertex="1" parent="50">
+          <mxGeometry x="260" y="50" width="200" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="53" value="SLA Config Store" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#ffffff;strokeColor=#495057;" vertex="1" parent="50">
+          <mxGeometry x="30" y="180" width="200" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="54" value="Secrets and Keys&#xa;(OAuth, API Keys, Encryption)" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#fff5f5;strokeColor=#c92a2a;" vertex="1" parent="50">
+          <mxGeometry x="260" y="170" width="200" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="55" value="Audit Event Store" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#f8f0fc;strokeColor=#7048e8;" vertex="1" parent="50">
+          <mxGeometry x="30" y="290" width="200" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="56" value="Analytics Aggregates&#xa;KPI + Timeline + Error Buckets" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#ebfbee;strokeColor=#2b8a3e;" vertex="1" parent="50">
+          <mxGeometry x="260" y="280" width="200" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="57" value="CHG System Integration&#xa;Validate ticket and approval status" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff9db;strokeColor=#f08c00;" vertex="1" parent="50">
+          <mxGeometry x="30" y="390" width="430" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="58" value="External SIEM / Monitoring" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e7f5ff;strokeColor=#1c7ed6;" vertex="1" parent="50">
+          <mxGeometry x="30" y="490" width="430" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="60" value="Execution Targets" style="swimlane;html=1;childLayout=stackLayout;horizontal=0;startSize=28;fillColor=#f8f9fa;strokeColor=#6c757d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="470" width="360" height="360" as="geometry"/>
+        </mxCell>
+        <mxCell id="61" value="Local Mode&#xa;Docker Compose / Dev Runtime" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f1f3f5;strokeColor=#495057;" vertex="1" parent="60">
+          <mxGeometry x="20" y="50" width="300" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="62" value="AWS Lambda Runtime&#xa;(Serverless MCP)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff4e6;strokeColor=#e67700;" vertex="1" parent="60">
+          <mxGeometry x="20" y="145" width="300" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="63" value="AWS Fargate Runtime&#xa;(Container MCP)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff4e6;strokeColor=#e67700;" vertex="1" parent="60">
+          <mxGeometry x="20" y="240" width="300" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="64" value="API Gateway / ALB Ingress" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff9db;strokeColor=#f08c00;" vertex="1" parent="60">
+          <mxGeometry x="20" y="325" width="300" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="100" style="endArrow=classic;html=1;strokeWidth=2;strokeColor=#495057;" edge="1" parent="1" source="21" target="31">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="101" style="endArrow=classic;html=1;strokeWidth=2;strokeColor=#1c7ed6;" edge="1" parent="1" source="21" target="22">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="102" style="endArrow=classic;html=1;strokeWidth=2;strokeColor=#f08c00;" edge="1" parent="1" source="22" target="23">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="103" style="endArrow=classic;html=1;strokeWidth=2;strokeColor=#495057;" edge="1" parent="1" source="31" target="32">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="104" style="endArrow=classic;html=1;strokeWidth=2;strokeColor=#e67700;" edge="1" parent="1" source="23" target="33">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="105" style="endArrow=classic;html=1;strokeWidth=2;strokeColor=#495057;" edge="1" parent="1" source="32" target="40">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="106" style="endArrow=classic;html=1;strokeWidth=2;strokeColor=#a61e4d;" edge="1" parent="1" source="33" target="34">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="107" style="endArrow=classic;html=1;strokeWidth=2;strokeColor=#7048e8;" edge="1" parent="1" source="33" target="39">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="108" style="endArrow=classic;html=1;strokeWidth=2;strokeColor=#7048e8;" edge="1" parent="1" source="39" target="57">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="109" style="endArrow=classic;html=1;strokeWidth=2;strokeColor=#343a40;" edge="1" parent="1" source="24" target="39">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="110" value="Local Path" style="endArrow=classic;html=1;strokeWidth=2;dashed=1;strokeColor=#495057;" edge="1" parent="1" source="34" target="61">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="111" value="AWS Path" style="endArrow=classic;html=1;strokeWidth=2;dashed=1;strokeColor=#e67700;" edge="1" parent="1" source="34" target="62">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="112" style="endArrow=classic;html=1;strokeWidth=2;dashed=1;strokeColor=#e67700;" edge="1" parent="1" source="34" target="63">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="113" style="endArrow=classic;html=1;strokeWidth=2;strokeColor=#e67700;" edge="1" parent="1" source="62" target="64">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="114" style="endArrow=classic;html=1;strokeWidth=2;strokeColor=#e67700;" edge="1" parent="1" source="63" target="64">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="115" style="endArrow=classic;html=1;strokeWidth=2;strokeColor=#364fc7;" edge="1" parent="1" source="61" target="36">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="116" style="endArrow=classic;html=1;strokeWidth=2;strokeColor=#364fc7;" edge="1" parent="1" source="64" target="36">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="117" style="endArrow=classic;html=1;strokeWidth=2;strokeColor=#1971c2;" edge="1" parent="1" source="36" target="37">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="118" style="endArrow=classic;html=1;strokeWidth=2;strokeColor=#2b8a3e;" edge="1" parent="1" source="37" target="38">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="119" style="endArrow=classic;html=1;strokeWidth=2;strokeColor=#495057;" edge="1" parent="1" source="40" target="51">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="120" style="endArrow=classic;html=1;strokeWidth=2;strokeColor=#1971c2;" edge="1" parent="1" source="37" target="52">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="121" style="endArrow=classic;html=1;strokeWidth=2;strokeColor=#7048e8;" edge="1" parent="1" source="35" target="55">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="122" style="endArrow=classic;html=1;strokeWidth=2;strokeColor=#2b8a3e;" edge="1" parent="1" source="38" target="56">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="123" style="endArrow=classic;html=1;strokeWidth=2;strokeColor=#c92a2a;" edge="1" parent="1" source="31" target="54">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="124" style="endArrow=classic;html=1;strokeWidth=2;strokeColor=#495057;" edge="1" parent="1" source="37" target="53">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="125" style="endArrow=classic;html=1;strokeWidth=2;dashed=1;strokeColor=#1c7ed6;" edge="1" parent="1" source="55" target="58">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="126" style="endArrow=classic;html=1;strokeWidth=2;dashed=1;strokeColor=#1c7ed6;" edge="1" parent="1" source="56" target="58">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
